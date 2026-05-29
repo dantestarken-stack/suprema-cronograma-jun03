@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cronograma Stories — Suprema Pizza</title>
+  <meta name="description" content="Cronograma de Stories da Suprema Pizza para a semana de 03 a 09 de Junho de 2026.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bege: #FFEBDC;
+      --bege-claro: #FFF5EC;
+      --vermelho: #D02424;
+      --preto: #111111;
+      --cinza-escuro: #1a1a1a;
+      --cinza-claro: #666;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bege-claro);
+      color: var(--preto);
+      line-height: 1.5;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ============ HEADER ============ */
+    header {
+      background: var(--preto);
+      color: white;
+      padding: 32px 0 28px;
+      text-align: center;
+    }
+
+    header .logo {
+      max-width: 140px;
+      margin-bottom: 16px;
+      filter: brightness(0) invert(1);
+    }
+
+    header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    header .subtitulo {
+      font-size: 14px;
+      color: #ccc;
+      font-weight: 400;
+    }
+
+    header .meta-info {
+      display: inline-flex;
+      gap: 16px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    header .meta-info span {
+      background: rgba(255, 235, 220, 0.15);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--bege);
+    }
+
+    /* ============ INTRO ============ */
+    .intro {
+      padding: 28px 0 24px;
+      text-align: center;
+    }
+
+    .intro h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--preto);
+    }
+
+    .intro p {
+      font-size: 15px;
+      color: var(--cinza-claro);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ============ DIAS ============ */
+    .dia {
+      background: white;
+      border-radius: 24px;
+      padding: 24px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .dia-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--bege);
+    }
+
+    .dia-numero {
+      background: var(--bege);
+      color: var(--preto);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .dia-info h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--preto);
+      margin: 0;
+    }
+
+    .dia-info .dia-data {
+      font-size: 13px;
+      color: var(--cinza-claro);
+      font-weight: 500;
+    }
+
+    /* ============ CARDS DE STORY ============ */
+    .stories-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .story-card {
+      background: var(--bege-claro);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #f0e0d0;
+    }
+
+    .story-card-label {
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--vermelho);
+      background: white;
+      border-bottom: 1px solid #f0e0d0;
+    }
+
+    .story-media {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: var(--preto);
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-card video {
+      cursor: pointer;
+    }
+
+    .story-card-info {
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--preto);
+      min-height: 70px;
+    }
+
+    .story-card-info .legenda {
+      font-weight: 400;
+      color: var(--cinza-claro);
+    }
+
+    .story-card-info .legenda-bold {
+      font-weight: 700;
+      color: var(--preto);
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* ============ FOOTER / APROVAÇÃO ============ */
+    .aprovacao {
+      background: var(--preto);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      border-radius: 24px;
+      margin: 32px 0 20px;
+    }
+
+    .aprovacao h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: white;
+    }
+
+    .aprovacao p {
+      color: #ccc;
+      margin-bottom: 24px;
+      font-size: 15px;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .botoes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      padding: 16px 24px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
+
+    .btn-aprovar {
+      background: #25D366;
+      color: white;
+    }
+
+    .btn-ajuste {
+      background: var(--bege);
+      color: var(--preto);
+    }
+
+    .rodape {
+      text-align: center;
+      padding: 24px 0;
+      color: var(--cinza-claro);
+      font-size: 12px;
+    }
+
+    .rodape strong { color: var(--vermelho); }
+
+    /* ============ RESPONSIVO ============ */
+    @media (max-width: 480px) {
+      .stories-grid {
+        grid-template-columns: 1fr;
+      }
+      header h1 { font-size: 20px; }
+      .intro h2 { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <img src="assets/logo-suprema.png" alt="Suprema Pizza" class="logo">
+      <h1>Cronograma de Stories</h1>
+      <p class="subtitulo">Semana de 03 a 09 de Junho de 2026</p>
+      <div class="meta-info">
+        <span>📅 7 dias</span>
+        <span>🎞️ 14 stories</span>
+        <span>⚡ 2/dia (1 estático + 1 vídeo)</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <section class="intro">
+      <h2>Olá, Toko! 👋</h2>
+      <p>Aqui está o cronograma de Stories da semana, pronto pra ser postado automaticamente. Dá uma olhada nos 14 conteúdos do dia 03 a 09 de junho e me dá um retorno no WhatsApp.</p>
+    </section>
+
+    <!-- ============ SEGUNDA ============ -->
+    <section class="dia" id="dia-1">
+      <div class="dia-header">
+        <div class="dia-numero">1</div>
+        <div class="dia-info">
+          <h3>Segunda-feira</h3>
+          <div class="dia-data">03 de Junho de 2026</div>
+        </div>
+      </div>
+      <div class="stories-grid">
+        <div class="story-card">
+          <div class="story-card-label">Estático</div>
+          <img src="assets/01.png" alt="Story estático segunda" class="story-media">
+          <div class="story-card-info">
+            <span class="legenda">Dieta começa amanhã...</span>
+            <span class="legenda-bold">hoje tem pizza.</span>
+          </div>
+        </div>
+        <div class="story-card">
+          <div class="story-card-label">Vídeo</div>
+          <video src="assets/03 - Bastidores.mp4" class="story-media" controls preload="metadata"></video>
+          <div class="story-card-info">
+            <span class="legenda">Massa fresca, do jeito que</span>
+            <span class="legenda-bold">a gente faz há anos.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TERÇA ============ -->
+    <section class="dia" id="dia-2">
+      <div class="dia-header">
+        <div class="dia-numero">2</div>
+        <div class="dia-info">
+          <h3>Terça-feira</h3>
+          <div class="dia-data">04 de Junho de 2026</div>
+        </div>
+      </div>
+      <div class="stories-grid">
+        <div class="story-card">
+          <div class="story-card-label">Estático</div>
+          <img src="assets/03.png" alt="Story estático terça" class="story-media">
+          <div class="story-card-info">
+            <span class="legenda">Se for pra</span>
+            <span class="legenda-bold">exagerar, que seja na pizza.</span>
+          </div>
+        </div>
+        <div class="story-card">
+          <div class="story-card-label">Vídeo</div>
+          <video src="assets/01 - Frango com Catupiry.mp4" class="story-media" controls preload="metadata"></video>
+          <div class="story-card-info">
+            <span class="legenda">Quando o queijo escorre...</span>
+            <span class="legenda-bold">a pizza tá no ponto.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUARTA ============ -->
+    <section class="dia" id="dia-3">
+      <div class="dia-header">
+        <div class="dia-numero">3</div>
+        <div class="dia-info">
+          <h3>Quarta-feira</h3>
+          <div class="dia-data">05 de Junho de 2026</div>
+        </div>
+      </div>
+      <div class="stories-grid">
+        <div class="story-card">
+          <div class="story-card-label">Estático</div>
+          <img src="assets/02.png" alt="Story estático quarta" class="story-media">
+          <div class="story-card-info">
+            <span class="legenda">Não é fome...</span>
+            <span class="legenda-bold">é vontade de pizza mesmo.</span>
+          </div>
+        </div>
+        <div class="story-card">
+          <div class="story-card-label">Vídeo</div>
+          <video src="assets/04 - Milho, Bacon e Catupiry.mp4" class="story-media" controls preload="metadata"></video>
+          <div class="story-card-info">
+            <span class="legenda">Direto do forno...</span>
+            <span class="legenda-bold">vem pra sua casa.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUINTA ============ -->
+    <section class="dia" id="dia-4">
+      <div class="dia-header">
+        <div class="dia-numero">4</div>
+        <div class="dia-info">
+          <h3>Quinta-feira</h3>
+          <div class="dia-data">06 de Junho de 2026</div>
+        </div>
+      </div>
+      <div class="stories-grid">
+        <div class="story-card">
+          <div class="story-card-label">Estático</div>
+          <img src="assets/04.png" alt="Story estático quinta" class="story-media">
+          <div class="story-card-info">
+            <span class="legenda">A melhor decisão da sua noite</span>
+            <span class="legenda-bold">chega em forma de pizza.</span>
+          </div>
+        </div>
+        <div class="story-card">
+          <div class="story-card-label">Vídeo</div>
+          <video src="assets/02 - Alho com Cebola Caramelizada.mp4" class="story-media" controls preload="metadata"></video>
+          <div class="story-card-info">
+            <span class="legenda">Cebola caramelizada e</span>
+            <span class="legenda-bold">pasta de alho premium.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SEXTA ============ -->
+    <section class="dia" id="dia-5">
+      <div class="dia-header">
+        <div class="dia-numero">5</div>
+        <div class="dia-info">
+          <h3>Sexta-feira</h3>
+          <div class="dia-data">07 de Junho de 2026</div>
+        </div>
+      </div>
+      <div class="stories-grid">
+        <div class="story-card">
+          <div class="story-card-label">Estático</div>
+          <img src="assets/05.png" alt="Story estático sexta" class="story-media">
+          <div class="story-card-info">
+            <span class="legenda">Sem sair de casa, com muito sabor:</span>
+            <span class="legenda-bold">peça sua pizza agora.</span>
+          </div>
+        </div>
+        <div class="story-card">
+          <div class="story-card-label">Vídeo</div>
+          <video src="assets/05 - A Suprema.mp4" class="story-media" controls preload="metadata"></video>
+          <div class="story-card-info">
+            <span class="legenda">Não é qualquer pizza.</span>
+            <span class="legenda-bold">É A Suprema.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SÁBADO ============ -->
+    <section class="dia" id="dia-6">
+      <div class="dia-header">
+        <div class="dia-numero">6</div>
+        <div class="dia-info">
+          <h3>Sábado</h3>
+          <div class="dia-data">08 de Junho de 2026</div>
+        </div>
+      </div>
+      <div class="stories-grid">
+        <div class="story-card">
+          <div class="story-card-label">Estático</div>
+          <img src="assets/07.png" alt="Story estático sábado" class="story-media">
+          <div class="story-card-info">
+            <span class="legenda">Pode pedir! Estamos</span>
+            <span class="legenda-bold">ON hoje das 18h às 23h.</span>
+          </div>
+        </div>
+        <div class="story-card">
+          <div class="story-card-label">Vídeo</div>
+          <video src="assets/06 - Chocolate com Morango.mp4" class="story-media" controls preload="metadata"></video>
+          <div class="story-card-info">
+            <span class="legenda">Doce que vira</span>
+            <span class="legenda-bold">lembrança boa.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DOMINGO ============ -->
+    <section class="dia" id="dia-7">
+      <div class="dia-header">
+        <div class="dia-numero">7</div>
+        <div class="dia-info">
+          <h3>Domingo</h3>
+          <div class="dia-data">09 de Junho de 2026</div>
+        </div>
+      </div>
+      <div class="stories-grid">
+        <div class="story-card">
+          <div class="story-card-label">Estático</div>
+          <img src="assets/06.png" alt="Story estático domingo" class="story-media">
+          <div class="story-card-info">
+            <span class="legenda">Bateu a fome?</span>
+            <span class="legenda-bold">A pizza tá a caminho.</span>
+          </div>
+        </div>
+        <div class="story-card">
+          <div class="story-card-label">Vídeo</div>
+          <video src="assets/07 - Romeu e Julieta.mp4" class="story-media" controls preload="metadata"></video>
+          <div class="story-card-info">
+            <span class="legenda">Romeu e Julieta.</span>
+            <span class="legenda-bold">Do jeito que tem que ser.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APROVAÇÃO ============ -->
+    <section class="aprovacao">
+      <h2>Tá certo o cronograma? ✅</h2>
+      <p>Pode aprovar tudo ou pedir um ajuste específico. Clica num botão e me chama direto no WhatsApp.</p>
+      <div class="botoes">
+        <a href="https://wa.me/55SEU_NUMERO?text=Oi%21%20Vi%20o%20cronograma%20de%20Stories%20da%20Suprema%20da%20semana%2003%20a%2009%2F06.%20Tá%20tudo%20aprovado%2C%20pode%20postar!" class="btn btn-aprovar" target="_blank">
+          ✅ Aprovar tudo
+        </a>
+        <a href="https://wa.me/55SEU_NUMERO?text=Oi%21%20Sobre%20o%20cronograma%20de%20Stories%20da%20Suprema%20da%20semana%2003%20a%2009%2F06%2C%20gostaria%20de%20pedir%20um%20ajuste%3A" class="btn btn-ajuste" target="_blank">
+          ✏️ Pedir ajuste
+        </a>
+      </div>
+    </section>
+
+    <div class="rodape">
+      Produzido por <strong>Fenice Lab</strong> · Maio 2026 · Stories prontos pra postagem automática
+    </div>
+
+  </div>
+
+</body>
+</html>
